@@ -1,0 +1,55 @@
+# ADMAS Environment Configuration
+# One entry per Airflow environment. Add/remove as needed.
+
+environments:
+  - id: kenya_prod
+    country: Kenya
+    environment: Production
+    base_url: http://kenya-airflow.company.com
+    vpn_required: false
+    vpn_check_host: null
+    username_env: KENYA_PROD_USER
+    password_env: KENYA_PROD_PASS
+    notification_channels: [email, slack]
+
+  - id: kenya_uat
+    country: Kenya
+    environment: UAT
+    base_url: http://kenya-uat-airflow.company.com
+    vpn_required: false
+    vpn_check_host: null
+    username_env: KENYA_UAT_USER
+    password_env: KENYA_UAT_PASS
+    notification_channels: [email]
+
+  - id: uganda_prod
+    country: Uganda
+    environment: Production
+    base_url: http://10.0.0.11
+    vpn_required: true
+    vpn_check_host: 10.0.0.11
+    username_env: UGANDA_PROD_USER
+    password_env: UGANDA_PROD_PASS
+    notification_channels: [email, teams]
+
+  - id: nigeria_prod
+    country: Nigeria
+    environment: Production
+    base_url: http://10.0.0.22
+    vpn_required: true
+    vpn_check_host: 10.0.0.22
+    username_env: NIGERIA_PROD_USER
+    password_env: NIGERIA_PROD_PASS
+    notification_channels: [email, slack, teams]
+
+polling:
+  dag_status_seconds: 120
+  scheduler_check_seconds: 60
+  webserver_check_seconds: 60
+  long_running_check_seconds: 300
+  daily_report_time: "08:00"
+
+thresholds:
+  consecutive_failures_critical: 5
+  default_max_runtime_minutes: 60
+  schedule_grace_minutes: 15
