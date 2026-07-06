@@ -25,6 +25,18 @@ from database import (
     has_unresolved_alert,
     resolve_alert,
 )
+
+from database import (
+    init_db,
+    upsert_environment,
+    update_environment_health,
+    record_dag_run,
+    get_last_n_runs,
+    has_unresolved_alert,
+    resolve_alert,
+    upsert_dag_status,   # <-- add this
+)
+
 from vpn_checker import check_reachable
 from airflow_api import AirflowClient, AirflowAPIError
 from alerts import dispatch_alert
