@@ -86,7 +86,7 @@ def send_teams_alert(alert: dict, env) -> bool:
         "@context": "http://schema.org/extensions",
         "themeColor": color,
         "summary": f"ADMAS Alert: {alert['alert_type']}",
-        "title": f"🚨 {env.country} {env.environment} - {alert['alert_type']}",
+        "title": f" {env.country} {env.environment} - {alert['alert_type']}",
         "sections": [
             {
                 "facts": [
